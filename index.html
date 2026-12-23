@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Счётчик слов</title>
+<meta name="claude:search" content="A phone-sized dark word counter with a settings screen. Type or paste text and big Words and Chars numbers update live, plus characters without spaces, sentences, paragraphs, reading and speaking time. Settings let you change theme and accent colors, font and layout sizes, turn on a smooth fade-in for typed text and a smooth gliding caret, define word auto-replacement pairs like a custom T9, and set a custom goal or limit by words, characters, sentences or paragraphs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Счётчик">
+<meta id="metaTheme" name="theme-color" content="#1f2937">
+<link rel="apple-touch-icon" href="icon.jpg">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+  :root{
+    --header:#1f2937; --field:#374151; --line:#111827;
+    --text:#ffffff; --muted:#9ca3af; --accent:#60a5fa;
+    --red:#f87171; --green:#34d399;
+    --pad:16px; --fs-text:17px; --lh:1.4; --fs-num:34px; --fs-lab:12px; --fs-chip:13px;
+    --foot-h:44px; --fs-foot:16px; --r:24px; --fx-ms:350ms; --caret-ms:90ms;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--header);overscroll-behavior:none;overflow:hidden}
+  html{position:fixed;inset:0;width:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Inter",Roboto,sans-serif;
+    color:var(--text);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+    -webkit-user-select:none;user-select:none;touch-action:manipulation;
+  }
+  button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;margin:0}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .chips{justify-content:safe center}
+  .app.kb footer{height:min(var(--foot-h),40px);padding-bottom:0}
+  .app.kb footer button{height:min(var(--foot-h),40px)}
+  .app.kb .toast{bottom:52px}
+  .big .num{color:var(--c,var(--text))}
+  .app.center .top{position:relative;justify-content:center;text-align:center;padding-left:48px;padding-right:48px}
+  .app.center .hbtns{position:absolute;right:0;top:4px;margin:0}
+  .app.kb.low footer{display:none}
+  .app.kb.low .toast{bottom:12px}
+  .colorline .def{border:0;background:none;color:var(--accent);font-size:15px;margin-left:auto;margin-right:12px}
+  .warm{display:flex;justify-content:center;padding-bottom:12px}
+  .warm[hidden]{display:none}
+  .warm .chip{font-size:16px;padding:8px 18px}
+  .warm .chip b{margin-right:8px}
+  .warm .chip span{color:var(--accent);font-weight:600}
+  .result{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:24px}
+  .result[hidden]{display:none}
+  .card{width:100%;max-width:300px;background:var(--header);border-radius:20px;padding:22px;text-align:center}
+  .r-title{font-size:18px;font-weight:600}
+  .r-big{font-size:64px;line-height:74px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+  .r-sub{color:var(--muted);font-size:15px;line-height:22px}
+  .card button{margin-top:18px;width:100%;border:0;border-radius:12px;padding:13px;background:var(--field);font-size:16px;font-weight:600}
+  .mmss{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mmss label{font-size:13px;color:var(--muted)}
+  .tabs{display:flex;gap:6px;margin-top:8px;background:var(--line);border-radius:12px;padding:3px}
+  .tabs button{flex:1;border:0;background:none;border-radius:9px;padding:7px;font-size:15px}
+  .tabs button.on{background:var(--field);font-weight:600}
+  .sheet-body[hidden]{display:none}
+  .ana-text{height:130px;resize:none;line-height:1.4}
+  .filebtn{border:1px solid var(--line);background:var(--field);border-radius:min(var(--r),18px);padding:8px 14px;font-size:15px}
+  .filebtn input{position:absolute;width:1px;height:1px;opacity:0}
+  .go{display:block;width:100%;margin-top:10px;border:0;border-radius:12px;padding:12px;background:var(--accent);color:#0b1220;font-weight:600;font-size:16px}
+  .res{background:var(--field);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px;line-height:21px;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+  .res small{display:block;color:var(--muted);font-size:13px}
+  .res mark{background:var(--red);color:#fff;border-radius:3px;padding:0 2px}
+  /* без линий */
+  .editor{border:0!important}
+  .bar{display:none!important}
+  .sheet,.sheet-head{border:0!important}
+  .chips{padding-bottom:12px!important}
+  /* масштаб зафиксирован */
+  html,body,.app,.sheet,button,input,textarea{touch-action:pan-x pan-y}
+</style>
+</head>
+<body>
+<style>
+  .app{position:fixed;left:0;right:0;top:0;height:100%;display:flex;flex-direction:column;background:var(--header);overflow:hidden}
+
+  /* ---------- шапка (закреплена) ---------- */
+  header{flex:none;padding:calc(env(safe-area-inset-top,0px) + 12px) var(--pad) 0;background:var(--header)}
+  .top{padding-bottom:12px;display:flex;align-items:center;gap:calc(var(--pad) + 12px)}
+  #bw{--z:var(--z-words,1)} #bc{--z:var(--z-chars,1)}
+  .big .lab{display:block;font-size:calc(var(--fs-lab) * var(--z,1));line-height:1.35;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .big .num{display:block;font-size:calc(var(--fs-num) * var(--z,1));line-height:1.18;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .hbtns{margin-left:auto;display:flex;gap:8px}
+  .hbtn{
+    width:40px;height:40px;border-radius:50%;padding:0;border:3px solid var(--line);background:transparent;
+    display:flex;align-items:center;justify-content:center;color:var(--text);
+  }
+  .hbtn:active{background:var(--line)}
+  .hbtn svg{width:16px;height:16px;display:block}
+
+  .chips{
+    display:flex;gap:8px;margin:0 calc(var(--pad) * -1) 0;padding:0 var(--pad);
+    overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chips[hidden]{display:none}
+  .chip{
+    flex:none;border:0;background:var(--line);border-radius:var(--r);padding:.46em .92em;
+    font-size:calc(var(--fs-chip) * var(--z-goal,1));line-height:1.38;color:var(--muted);white-space:nowrap;
+  }
+  .chip.goal.done b{color:var(--green)}
+  .chip.goal.over b{color:var(--red)}
+  .chip.goal:not(.done):not(.over) b{color:var(--text)}
+  .chip b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+  .chip.goal{color:var(--accent)}
+  .chip.goal.done{color:var(--green)}
+  .chip.goal.over{color:var(--red)}
+
+  .bar{height:3px;margin:12px calc(var(--pad) * -1) 0;background:var(--line)}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease,background-color .25s}
+  .bar i.done{background:var(--green)}
+  .bar i.over{background:var(--red)}
+</style>
+<div class="app" id="app">
+  <header id="head">
+    <div class="top">
+      <div class="big" id="bw"><span class="lab">Слова</span><span class="num" id="words">0</span></div>
+      <div class="big" id="bc"><span class="lab">Символы</span><span class="num" id="chars">0</span></div>
+      <div class="hbtns">
+        <button class="hbtn" id="gear" aria-label="Настройки">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4.5h4.2M9.8 4.5H14M2 11.5h2.2M7.8 11.5H14"/><circle cx="8" cy="4.5" r="1.8"/><circle cx="6" cy="11.5" r="1.8"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="chips" id="chips" hidden>
+      <button class="chip goal" id="c-goal"><b id="v-goal"></b></button>
+    </div>
+    <div class="warm" id="warm" hidden><button class="chip" id="warmBtn"><b id="warmTime">2:00</b> <span id="warmAct">Старт</span></button></div>
+    <div class="bar"><i id="goalfill"></i></div>
+  </header>
+
+<style>
+  /* ---------- поле ввода: textarea + слой под ним (плавное появление и курсор) ---------- */
+  .editor{position:relative;flex:1;min-height:0;background:var(--field);border:1px solid var(--line)}
+  #text,.mirror{
+    position:absolute;left:0;top:0;width:100%;height:100%;margin:0;border:0;border-radius:0;
+    padding:var(--pad);font:inherit;font-size:var(--fs-text);line-height:var(--lh);letter-spacing:normal;
+    white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4;
+  }
+  #text{
+    z-index:1;resize:none;outline:none;background:transparent;color:var(--text);caret-color:var(--accent);
+    overflow-y:auto;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;
+  }
+  #text::placeholder{color:var(--muted);-webkit-text-fill-color:var(--muted);opacity:.9}
+  .mirror{z-index:0;display:none;overflow:hidden;pointer-events:none;color:transparent}
+  .editor.layer .mirror{display:block}
+  .editor.fade .mirror{color:var(--text)}
+  .editor.fade #text{color:transparent;-webkit-text-fill-color:transparent}
+  .editor.sc #text{caret-color:transparent}
+  .fx{animation:fxin var(--fx-ms) ease-out both}
+  @keyframes fxin{from{opacity:0}to{opacity:1}}
+  .mk::before{content:"\200b"}
+
+  .caret{
+    position:absolute;left:0;top:0;width:2px;height:1.2em;border-radius:1px;background:var(--accent);
+    pointer-events:none;opacity:0;z-index:2;will-change:transform;transition:height .12s ease;
+  }
+  .caret.snap{transition:none}
+  .caret.show{opacity:1}
+  .caret.show.blink{animation:cb 1.1s steps(1,end) infinite}
+  @keyframes cb{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+</style>
+  <div class="editor" id="editor">
+    <div class="mirror" id="mirror" aria-hidden="true"></div>
+    <textarea id="text" placeholder="Введите или вставьте текст" autocomplete="off" spellcheck="false"></textarea>
+    <div class="caret" id="caret"></div>
+  </div>
+
+<style>
+  /* ---------- нижняя панель ---------- */
+  footer{
+    flex:none;display:flex;align-items:center;justify-content:space-between;
+    height:calc(var(--foot-h) + env(safe-area-inset-bottom,0px));
+    padding:0 var(--pad) env(safe-area-inset-bottom,0px);background:var(--header);
+  }
+  footer button{height:var(--foot-h);padding:0;border:0;background:none;font-size:var(--fs-foot);display:flex;align-items:center}
+  footer button:active{opacity:.55}
+  #del{color:var(--red)}
+  #kbd{color:var(--text)}
+  #kbd.active{color:var(--accent)}
+  #kbd svg{width:21px;height:13px;display:block}
+
+  .toast{
+    position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + var(--foot-h) + 12px);
+    transform:translateX(-50%);display:flex;align-items:center;gap:14px;
+    padding:9px 16px;border-radius:999px;background:var(--line);color:var(--text);
+    font-size:14px;line-height:20px;white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;
+  }
+  .toast.show{opacity:1}
+  .toast.act{pointer-events:auto}
+  .toast button{border:0;background:none;padding:0;color:var(--accent);font-weight:600;font-size:14px}
+
+  /* ---------- шторки ---------- */
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:absolute;left:0;right:0;bottom:0;max-height:90%;z-index:11;
+    background:var(--header);border-top:1px solid var(--line);border-radius:20px 20px 0 0;
+    transform:translateY(105%);transition:transform .26s ease;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;-webkit-user-select:none;user-select:none;
+  }
+  .sheet.on{transform:none}
+  .sheet-head{position:sticky;top:0;z-index:3;background:var(--header);padding:8px var(--pad) 6px;border-bottom:1px solid var(--line)}
+  .grip{width:36px;height:4px;border-radius:2px;background:var(--muted);opacity:.5;margin:4px auto 8px}
+  .sh-row{display:flex;align-items:center;justify-content:space-between}
+  .sh-row h2{margin:0;font-size:20px;line-height:28px;font-weight:600}
+  .sh-done{border:0;background:none;color:var(--accent);font-size:17px;font-weight:600;padding:6px 0 6px 14px}
+  .sheet-body{padding:6px var(--pad) calc(env(safe-area-inset-bottom,0px) + 28px)}
+  .sheet h3{margin:22px 0 10px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .sheet-body>h3:first-child{margin-top:12px}
+
+  /* кнопки-«таблетки» */
+  .goals{display:flex;gap:8px;flex-wrap:wrap}
+  .goals button{border:1px solid var(--line);background:var(--field);border-radius:min(var(--r),18px);padding:8px 14px;font-size:15px}
+  .goals button.on{background:var(--accent);border-color:var(--accent);color:#0b1220;font-weight:600}
+
+  /* поля ввода */
+  .in{
+    width:100%;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:12px;
+    padding:10px 12px;font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none;
+    -webkit-user-select:text;user-select:text;
+  }
+  .in::placeholder{color:var(--muted)}
+  .in.big-in{font-size:20px;font-weight:600;padding:12px 14px}
+
+  /* строки настроек */
+  .field{margin-bottom:12px}
+  .lbl{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;line-height:22px;margin-bottom:2px}
+  .lbl em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--accent);background:transparent}
+  .line{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0}
+  .line .t{font-size:16px;line-height:22px}
+  .line small{display:block;color:var(--muted);font-size:13px;line-height:17px;margin-top:2px}
+  .sw{position:relative;flex:none;display:block}
+  .sw input{position:absolute;opacity:0;width:0;height:0}
+  .sw i{display:block;width:51px;height:31px;border-radius:16px;background:var(--line);border:1px solid var(--field);transition:background-color .2s}
+  .sw i::after{content:"";position:absolute;left:3px;top:3px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+  .sw input:checked+i{background:var(--accent);border-color:var(--accent)}
+  .sw input:checked+i::after{transform:translateX(20px)}
+  .sub{margin:2px 0 6px;padding-left:2px}
+  .sub.off{opacity:.4;pointer-events:none}
+
+  /* цвета */
+  .swatches{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .swc{
+    width:44px;height:44px;border-radius:50%;padding:0;border:3px solid transparent;
+    background:linear-gradient(135deg,var(--h) 50%,var(--f) 50%);box-shadow:0 0 0 1px rgba(128,128,128,.45);
+  }
+  .swc.acc{background:var(--h);box-shadow:none}
+  .swc.on{border-color:var(--text);box-shadow:0 0 0 2px var(--accent)}
+  .colorline{display:flex;align-items:center;justify-content:space-between;padding:10px 0 2px;font-size:16px}
+  input[type=color]{width:56px;height:36px;border:2px solid var(--muted);padding:2px;background:var(--field);border-radius:10px}
+
+  /* автозамена */
+  .dict{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+  .drow{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--field);border:1px solid var(--line);border-radius:min(var(--r),14px);font-size:16px;line-height:22px}
+  .drow span{flex:1;min-width:0;overflow-wrap:anywhere}
+  .drow span i{font-style:normal;color:var(--muted);padding:0 6px}
+  .drow button{border:0;background:none;color:var(--red);font-size:20px;line-height:1;padding:4px 2px}
+  .dadd{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+  .dadd .add{border:0;background:var(--accent);color:#0b1220;font-weight:600;border-radius:12px;padding:0 16px;font-size:16px}
+  .empty{color:var(--muted);font-size:14px}
+  .hint{color:var(--muted);font-size:13px;line-height:18px;margin:8px 0 0}
+  .drow .rest{color:var(--accent);font-size:15px;font-weight:600}
+  .reset{display:block;width:100%;margin-top:26px;border:0;border-radius:12px;padding:13px;background:var(--field);color:var(--red);font-size:16px;font-weight:600}
+  .reset.save{margin-top:10px;color:var(--accent)}
+
+</style>
+  <footer>
+    <button id="del">Удалить</button>
+    <button id="copy">Копировать</button>
+    <button id="paste">Вставить</button>
+    <button id="kbd" aria-label="Клавиатура">
+      <svg viewBox="0 0 19 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x=".6" y=".6" width="17.8" height="10.8" rx="2"/><g fill="currentColor" stroke="none"><rect x="3" y="3" width="1.7" height="1.5" rx=".3"/><rect x="5.9" y="3" width="1.7" height="1.5" rx=".3"/><rect x="8.8" y="3" width="1.7" height="1.5" rx=".3"/><rect x="11.7" y="3" width="1.7" height="1.5" rx=".3"/><rect x="14.3" y="3" width="1.7" height="1.5" rx=".3"/><rect x="3" y="5.6" width="1.7" height="1.5" rx=".3"/><rect x="5.9" y="5.6" width="1.7" height="1.5" rx=".3"/><rect x="8.8" y="5.6" width="1.7" height="1.5" rx=".3"/><rect x="11.7" y="5.6" width="1.7" height="1.5" rx=".3"/><rect x="14.3" y="5.6" width="1.7" height="1.5" rx=".3"/><rect x="5.3" y="8.1" width="8.4" height="1.5" rx=".3"/></g></svg>
+    </button>
+  </footer>
+
+  <div class="toast" id="toast"><span id="tmsg"></span><button id="tact" hidden></button></div>
+  <div class="scrim" id="scrim"></div>
+  <div class="result" id="result" hidden>
+    <div class="card">
+      <div class="r-title" id="rTitle">Время вышло</div>
+      <div class="r-big" id="rWords">0</div>
+      <div class="r-sub">слов написано</div>
+      <div class="r-sub" id="rMore"></div>
+      <button id="rOk">Готово</button>
+    </div>
+  </div>
+
+  <!-- ===== Настройки ===== -->
+  <section class="sheet" id="settings" aria-label="Настройки">
+    <div class="sheet-head"><div class="grip"></div><div class="sh-row"><h2>Настройки</h2><button class="sh-done" data-close>Готово</button></div>
+      <div class="tabs" id="tabs"><button class="on" data-tab="setBody">Общие</button><button data-tab="anaBody">Анализ текста</button></div></div>
+    <div class="sheet-body" id="setBody">
+
+      <h3 id="sec-goal">Цель</h3>
+      <div class="line">
+        <div class="t">Показывать цель</div>
+        <label class="sw"><input type="checkbox" id="goalOn"><i></i></label>
+      </div>
+      <div class="field">
+        <div class="lbl"><span>Что считаем</span></div>
+        <div class="goals" id="goalMetric">
+          <button data-v="words">Слова</button>
+          <button data-v="chars">Символы</button>
+          <button data-v="nospace">Без пробелов</button>
+          <button data-v="sent">Предложения</button>
+          <button data-v="para">Абзацы</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="lbl"><span>Режим</span></div>
+        <div class="goals" id="goalMode">
+          <button data-v="target">Набрать</button>
+          <button data-v="limit">Не превышать</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="lbl"><span>Своё число</span></div>
+        <input class="in big-in" id="goalIn" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Любое, например 750" autocomplete="off">
+        <div class="goals" id="goalPresets" style="margin-top:10px">
+          <button data-g="0">Выкл</button>
+          <button data-g="100">100</button>
+          <button data-g="250">250</button>
+          <button data-g="500">500</button>
+          <button data-g="1000">1000</button>
+          <button data-g="5000">5000</button>
+        </div>
+      </div>
+
+      <h3>Цвета</h3>
+      <div class="lbl"><span>Тема</span></div>
+      <div class="swatches" id="themes"></div>
+      <div class="colorline"><span>Свой цвет темы</span><input type="color" id="customTheme" value="#1f2937"></div>
+      <div class="lbl" style="margin-top:14px"><span>Акцент</span></div>
+      <div class="swatches" id="accents"></div>
+      <div class="colorline"><span>Свой акцентный цвет</span><input type="color" id="customAccent" value="#60a5fa"></div>
+
+      <h3>Разминка</h3>
+      <div class="line">
+        <div><div class="t">Таймер для разминки</div><small>Нажмите «Старт» и печатайте. В конце покажет, сколько слов вы написали</small></div>
+        <label class="sw"><input type="checkbox" id="warmOn"><i></i></label>
+      </div>
+      <div class="mmss">
+        <label>Минуты<input class="in big-in" id="wMin" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>
+        <label>Секунды<input class="in big-in" id="wSec" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>
+      </div>
+      <div class="goals" id="warmPresets" style="margin-top:10px">
+        <button data-s="60">1:00</button><button data-s="120">2:00</button><button data-s="300">5:00</button><button data-s="600">10:00</button>
+      </div>
+
+      <h3>Счётчик</h3>
+      <div class="line">
+        <div class="t">Счётчик по центру</div>
+        <label class="sw"><input type="checkbox" id="centerOn"><i></i></label>
+      </div>
+      <div class="colorline"><span>Цвет «Слова»</span><button class="def" data-def="colWords">По теме</button><input type="color" id="colWords"></div>
+      <div class="colorline"><span>Цвет «Символы»</span><button class="def" data-def="colChars">По теме</button><input type="color" id="colChars"></div>
+
+      <h3>Клавиатура</h3>
+      <div class="line">
+        <div><div class="t">Панель остаётся внизу</div><small>Не поднимается над клавиатурой. Выключите, чтобы поднималась</small></div>
+        <label class="sw"><input type="checkbox" id="lowOn"><i></i></label>
+      </div>
+
+      <h3>Размеры</h3>
+      <div id="sliders"></div>
+
+      <h3>Набор текста</h3>
+      <div class="line">
+        <div><div class="t">Плавное появление текста</div><small>Новые буквы проявляются, а не выскакивают</small></div>
+        <label class="sw"><input type="checkbox" id="fadeOn"><i></i></label>
+      </div>
+      <div class="sub" id="fadeSub">
+        <div class="lbl"><span>Скорость появления</span><em id="fadeVal">350 мс</em></div>
+        <input type="range" id="fadeMs" min="40" max="1500" step="10">
+        <div class="hint">Меньше — быстрее, больше — медленнее.</div>
+      </div>
+      <div class="line">
+        <div><div class="t">Плавный курсор</div><small>Линия курсора скользит вслед за печатью</small></div>
+        <label class="sw"><input type="checkbox" id="caretOn"><i></i></label>
+      </div>
+      <div class="sub" id="caretSub">
+        <div class="lbl"><span>Скорость курсора</span><em id="caretVal">140 мс</em></div>
+        
+        <input type="range" id="caretMs" min="30" max="700" step="10">
+      </div>
+
+      <h3>Автозамена слов</h3>
+      <div class="line">
+        <div><div class="t">Включить автозамену</div><small>Заменяет слово, когда вы поставили пробел или знак</small></div>
+        <label class="sw"><input type="checkbox" id="repOn"><i></i></label>
+      </div>
+      <div class="sub" id="repSub">
+        <div class="line">
+          <div><div class="t">Подстраивать регистр</div><small>«привет» → «здравствуйте», «Привет» → «Здравствуйте»</small></div>
+          <label class="sw"><input type="checkbox" id="caseOn"><i></i></label>
+        </div>
+        <div class="dict" id="dict"></div>
+        <div class="dadd">
+          <input class="in" id="dFrom" type="text" placeholder="Слово" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <input class="in" id="dTo" type="text" placeholder="Заменить на" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="add" id="dAdd">+</button>
+        </div>
+        <div class="hint">Слово пишется без пробелов, замена может быть любой, даже из нескольких слов.</div>
+      </div>
+
+      <h3>Сохранение</h3>
+      <div class="dict" id="backups"></div>
+      <div class="hint">Копии делаются перед удалением и вставкой и примерно раз в 3 минуты набора.</div>
+      <button class="reset save" id="export">Сохранить текст в файл</button>
+      <div class="hint">При тексте длиннее 15 000 символов плавное появление и плавный курсор выключаются сами.</div>
+
+      <button class="reset" id="reset">Сбросить настройки</button>
+    </div>
+    <div class="sheet-body" id="anaBody" hidden>
+      <h3>Текст для проверки</h3>
+      <textarea class="in ana-text" id="anaText" placeholder="Вставьте текст сюда" autocomplete="off" spellcheck="false"></textarea>
+      <div class="goals" style="margin-top:8px">
+        <label class="filebtn">Выбрать .txt файл<input type="file" id="anaFile" accept=".txt,text/plain"></label>
+        <button id="anaPaste">Вставить</button>
+        <button id="anaFromMain">Взять из счётчика</button>
+        <button id="anaClear">Очистить</button>
+      </div>
+
+      <h3>Повторяющиеся строчки</h3>
+      <div class="lbl"><span>Искать повторы от скольки слов</span></div>
+      <input class="in big-in" id="anaMin" type="text" inputmode="numeric" pattern="[0-9]*" value="5" autocomplete="off">
+
+      <h3>Английские и другие символы</h3>
+      <div class="lbl"><span>Не считать эти символы</span></div>
+      <input class="in" id="anaSkip" type="text" placeholder="Например: @ # %" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="hint">Русские буквы, цифры, пробелы, Enter и обычные знаки . , ! ? : ; - — ( ) « » " ' … пропускаются всегда.</div>
+
+      <div id="anaOut"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var root = document.documentElement;
+  var app = $('app'), ta = $('text'), mirror = $('mirror'), editor = $('editor'), caretEl = $('caret');
+  var toastEl = $('toast'), scrim = $('scrim'), sheetSet = $('settings');
+  var KEY = 'word-counter-text', SKEY = 'wc-settings', OLD_GKEY = 'word-counter-goal';
+
+  /* =====================================================  настройки  ===================================================== */
+  var DEF = {
+    theme:'night', custom:'#1f2937', accent:'#60a5fa',
+    fsText:17, lh:1.4, fsNum:34, fsLab:12, fsChip:13, pad:16, footH:44, fsFoot:16, radius:24,
+    fade:false, fadeMs:350, caret:false, caretMs:140,
+    autoRep:true, keepCase:true, dict:[],
+    zWords:100, zChars:100, zGoal:100,
+    center:false, colWords:'', colChars:'', barLow:true,
+    warmOn:false, warmSec:120,
+    goalOn:true, goal:0, goalMetric:'words', goalMode:'target'
+  };
+  var S = loadSettings();
+  function loadSettings(){
+    var o = {};
+    try { o = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch(e){}
+    var s = {};
+    for (var k in DEF) s[k] = (k in o) ? o[k] : DEF[k];
+    if (!Array.isArray(s.dict)) s.dict = [];
+    try {
+      var og = parseInt(localStorage.getItem(OLD_GKEY) || '0', 10);
+      if (!('goal' in o) && og > 0) s.goal = og;
+    } catch(e){}
+    return s;
+  }
+  function saveSettings(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch(e){} }
+
+  /* ---------- темы ---------- */
+  var THEMES = {
+    night:   {n:'Ночь',    header:'#1f2937', field:'#374151', line:'#111827', text:'#ffffff', muted:'#9ca3af'},
+    graphite:{n:'Графит',  header:'#1c1c1e', field:'#2c2c2e', line:'#0b0b0c', text:'#ffffff', muted:'#98989f'},
+    oled:    {n:'Чёрная',  header:'#000000', field:'#0f0f10', line:'#2a2a2d', text:'#ffffff', muted:'#8e8e93'},
+    violet:  {n:'Фиолет',  header:'#1e1b3a', field:'#2e2a56', line:'#12102a', text:'#ffffff', muted:'#a5a1d1'},
+    forest:  {n:'Лес',     header:'#14261f', field:'#1f3a2f', line:'#0b1612', text:'#ffffff', muted:'#8fb5a3'},
+    light:   {n:'Светлая', header:'#f3f4f6', field:'#ffffff', line:'#d1d5db', text:'#111827', muted:'#6b7280'}
+  };
+  var ACCENTS = ['#60a5fa','#a78bfa','#34d399','#fb923c','#f472b6','#facc15','#f87171'];
+
+  function hex2rgb(h){ h = h.replace('#',''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function rgb2hex(r,g,b){ return '#' + [r,g,b].map(function(x){ x = Math.max(0, Math.min(255, Math.round(x))); return (x < 16 ? '0' : '') + x.toString(16); }).join(''); }
+  function rgb2hsl(r,g,b){
+    r/=255; g/=255; b/=255;
+    var mx = Math.max(r,g,b), mn = Math.min(r,g,b), l = (mx+mn)/2, h = 0, s = 0, d = mx-mn;
+    if (d) {
+      s = l > .5 ? d/(2-mx-mn) : d/(mx+mn);
+      if (mx === r) h = (g-b)/d + (g < b ? 6 : 0); else if (mx === g) h = (b-r)/d + 2; else h = (r-g)/d + 4;
+      h /= 6;
+    }
+    return [h,s,l];
+  }
+  function hsl2hex(h,s,l){
+    function f(p,q,t){ if (t<0) t+=1; if (t>1) t-=1; if (t<1/6) return p+(q-p)*6*t; if (t<1/2) return q; if (t<2/3) return p+(q-p)*(2/3-t)*6; return p; }
+    var r,g,b;
+    if (!s) { r=g=b=l; } else {
+      var q = l < .5 ? l*(1+s) : l+s-l*s, p = 2*l-q;
+      r = f(p,q,h+1/3); g = f(p,q,h); b = f(p,q,h-1/3);
+    }
+    return rgb2hex(r*255, g*255, b*255);
+  }
+  function mix(a,b,t){ var x = hex2rgb(a), y = hex2rgb(b); return rgb2hex(x[0]*(1-t)+y[0]*t, x[1]*(1-t)+y[1]*t, x[2]*(1-t)+y[2]*t); }
+  function derive(hex){
+    var c = hex2rgb(hex), hsl = rgb2hsl(c[0],c[1],c[2]), h = hsl[0], s = hsl[1], l = hsl[2];
+    if (l > .6) {
+      var text = '#111827';
+      return {header:hex, field:hsl2hex(h,s,Math.min(1, l + (1-l)*.65)), line:hsl2hex(h,s,Math.max(0,l-.13)), text:text, muted:mix(text,hex,.5)};
+    }
+    return {header:hex, field:hsl2hex(h,s,Math.min(.9,l+.09)), line:hsl2hex(h,s,l < .09 ? l+.12 : l-.06), text:'#ffffff', muted:mix('#ffffff',hex,.55)};
+  }
+  function themeColors(){ return S.theme === 'custom' ? derive(S.custom) : (THEMES[S.theme] || THEMES.night); }
+
+  /* ---------- применение настроек ---------- */
+  var layerOn = false;
+  function applySettings(){
+    var t = themeColors(), st = root.style;
+    st.setProperty('--header', t.header); st.setProperty('--field', t.field); st.setProperty('--line', t.line);
+    st.setProperty('--text', t.text); st.setProperty('--muted', t.muted); st.setProperty('--accent', S.accent);
+    st.setProperty('--fs-text', S.fsText + 'px'); st.setProperty('--lh', S.lh);
+    st.setProperty('--fs-num', S.fsNum + 'px'); st.setProperty('--fs-lab', S.fsLab + 'px'); st.setProperty('--fs-chip', S.fsChip + 'px');
+    st.setProperty('--pad', S.pad + 'px'); st.setProperty('--foot-h', S.footH + 'px'); st.setProperty('--fs-foot', S.fsFoot + 'px');
+    st.setProperty('--r', S.radius + 'px');
+    st.setProperty('--z-words', S.zWords / 100); st.setProperty('--z-chars', S.zChars / 100); st.setProperty('--z-goal', S.zGoal / 100);
+    st.setProperty('--fx-ms', S.fadeMs + 'ms'); st.setProperty('--caret-ms', S.caretMs + 'ms');
+    $('metaTheme').setAttribute('content', t.header);
+
+    app.classList.toggle('center', !!S.center);
+    app.classList.toggle('low', !!S.barLow);
+    [['bw', S.colWords], ['bc', S.colChars]].forEach(function(x){
+      if (x[1]) $(x[0]).style.setProperty('--c', x[1]); else $(x[0]).style.removeProperty('--c');
+    });
+    updateLayer();
+    fades = [];
+    renderMirror();
+    startWatch();
+    render();
+    syncControls();
+  }
+  function change(patch){ for (var k in patch) S[k] = patch[k]; saveSettings(); applySettings(); }
+
+  /* =====================================================  подсчёт  ===================================================== */
+  var WORD_RE = /[\p{L}\p{N}][\p{L}\p{N}'’\-]*/gu;
+  function num(x){ return x.toLocaleString('ru-RU'); }
+
+  function analyze(v){
+    var words = v.match(WORD_RE) || [], n = words.length;
+    return {
+      words: words, n: n,
+      chars: Array.from(v).length,
+      nospace: Array.from(v.replace(/\s+/g, '')).length,
+      sent: v.split(/[.!?…]+/).filter(function(s){ return /[\p{L}\p{N}]/u.test(s); }).length,
+      para: v.split(/\n+/).filter(function(s){ return /\S/.test(s); }).length,
+      read: n / 200 * 60, speak: n / 130 * 60
+    };
+  }
+
+  var METRICS = {
+    words:   ['Слова',        function(a){ return a.n; }],
+    chars:   ['Символы',      function(a){ return a.chars; }],
+    nospace: ['Без пробелов', function(a){ return a.nospace; }],
+    sent:    ['Предложения',  function(a){ return a.sent; }],
+    para:    ['Абзацы',       function(a){ return a.para; }]
+  };
+
+  function render(){
+    var v = ta.value, a = analyze(v);
+    $('words').textContent = num(a.n);
+    $('chars').textContent = num(a.chars);
+
+    var fill = $('goalfill'), chip = $('c-goal');
+    fill.classList.remove('done', 'over'); chip.classList.remove('done', 'over');
+    if (S.goalOn && S.goal > 0) {
+      var m = METRICS[S.goalMetric] || METRICS.words, val = m[1](a);
+      fill.style.width = (Math.min(val / S.goal, 1) * 100).toFixed(2) + '%';
+      var cls = S.goalMode === 'limit' ? (val > S.goal ? 'over' : '') : (val >= S.goal ? 'done' : '');
+      if (cls) { fill.classList.add(cls); chip.classList.add(cls); }
+      $('chips').hidden = false;
+      $('v-goal').textContent = val + '/' + S.goal;
+    } else {
+      fill.style.width = '0%';
+      $('chips').hidden = true;
+    }
+  }
+
+  /* =====================================================  слой: плавный текст и курсор  ===================================================== */
+  var fades = [];          // {start,end,t0}: недавно вставленные куски
+  var lastValue = '';
+  function now(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+
+  function trackChange(prev, next, noFade){
+    var i = 0, max = Math.min(prev.length, next.length);
+    while (i < max && prev.charCodeAt(i) === next.charCodeAt(i)) i++;
+    var ja = prev.length, jb = next.length;
+    while (ja > i && jb > i && prev.charCodeAt(ja - 1) === next.charCodeAt(jb - 1)) { ja--; jb--; }
+    var delta = jb - ja, t = now(), out = [];
+    fades.forEach(function(f){
+      if (t - f.t0 >= S.fadeMs) return;
+      if (f.end <= i) out.push(f);
+      else if (f.start >= ja) out.push({start:f.start + delta, end:f.end + delta, t0:f.t0});
+      else {
+        if (f.start < i) out.push({start:f.start, end:i, t0:f.t0});
+        if (f.end > ja) out.push({start:jb, end:f.end + delta, t0:f.t0});
+      }
+    });
+    if (S.fade && !noFade && jb > i && (jb - i) <= 3000) out.push({start:i, end:jb, t0:t});
+    fades = out.slice(-60);
+  }
+
+  function renderMirror(){
+    if (!layerOn) return;
+    var v = ta.value, t = now(), caretPos = -1;
+    wS = ta.selectionStart; wE = ta.selectionEnd;
+    fades = fades.filter(function(f){ return t - f.t0 < S.fadeMs; });
+    if (S.caret && document.activeElement === ta && ta.selectionStart === ta.selectionEnd) caretPos = ta.selectionStart;
+
+    var pts = [0, v.length];
+    fades.forEach(function(f){ pts.push(f.start, f.end); });
+    if (caretPos >= 0) pts.push(caretPos);
+    pts = pts.filter(function(p){ return p >= 0 && p <= v.length; }).sort(function(a, b){ return a - b; });
+
+    var frag = document.createDocumentFragment(), markerDone = false;
+    function marker(){
+      var m = document.createElement('span'); m.className = 'mk'; m.id = 'mk'; frag.appendChild(m); markerDone = true;
+    }
+    for (var k = 0; k < pts.length; k++) {
+      var s = pts[k];
+      if (caretPos === s && !markerDone) marker();
+      var e = pts[k + 1];
+      if (e === undefined || e === s) continue;
+      var txt = v.slice(s, e), fx = null;
+      for (var q = 0; q < fades.length; q++) if (fades[q].start <= s && fades[q].end >= e) { fx = fades[q]; break; }
+      if (fx) {
+        var sp = document.createElement('span'); sp.className = 'fx';
+        sp.style.animationDelay = (-(t - fx.t0)).toFixed(0) + 'ms';
+        sp.textContent = txt; frag.appendChild(sp);
+      } else frag.appendChild(document.createTextNode(txt));
+    }
+    if (caretPos >= 0 && !markerDone) marker();
+    frag.appendChild(document.createTextNode('\u200b'));
+    mirror.textContent = '';
+    mirror.appendChild(frag);
+    mirror.scrollTop = ta.scrollTop;
+    placeCaret();
+  }
+
+  /* курсор рисуем сами и двигаем покадрово: так он плавно едет по тексту независимо от CSS-переходов */
+  var blinkT, caretShown = false;
+  var cx = 0, cy = 0, tx = 0, ty = 0, loopId = 0, lastT = 0;
+  function drawCaret(){ caretEl.style.transform = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0)'; }
+  function glide(t){
+    loopId = 0;
+    var dt = lastT ? Math.min(t - lastT, 50) : 16; lastT = t;
+    var a = 1 - Math.exp(-dt / Math.max(S.caretMs / 3, 8));
+    cx += (tx - cx) * a; cy += (ty - cy) * a;
+    if (Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15) { cx = tx; cy = ty; lastT = 0; }
+    else loopId = requestAnimationFrame(glide);
+    drawCaret();
+  }
+  function hideCaret(){ caretEl.classList.remove('show', 'blink'); caretShown = false; }
+  function placeCaret(snap){
+    if (!S.caret || !layerOn) { hideCaret(); return; }
+    var mk = $('mk');
+    if (!mk || document.activeElement !== ta || ta.selectionStart !== ta.selectionEnd) { hideCaret(); return; }
+    var r = mk.getBoundingClientRect(), w = editor.getBoundingClientRect();
+    var x = r.left - w.left - 1, y = r.top - w.top;
+    if (y < -r.height || y > w.height) { hideCaret(); return; }
+    caretEl.style.height = r.height + 'px';
+    tx = x; ty = y;
+    if (!caretShown || snap || S.caretMs < 25) {
+      cx = tx; cy = ty; lastT = 0; drawCaret();
+      if (loopId) { cancelAnimationFrame(loopId); loopId = 0; }
+    } else if (!loopId) loopId = requestAnimationFrame(glide);
+    caretShown = true;
+    caretEl.classList.add('show'); caretEl.classList.remove('blink');
+    clearTimeout(blinkT);
+    blinkT = setTimeout(function(){ caretEl.classList.add('blink'); }, 500);
+  }
+
+  var rafCaret = 0;
+  function caretSoon(){
+    if (!S.caret || rafCaret) return;
+    rafCaret = requestAnimationFrame(function(){ rafCaret = 0; renderMirror(); });
+  }
+  // iOS не всегда шлёт события при перемещении курсора, поэтому пока поле в фокусе, смотрим на выделение каждый кадр
+  var wS = -1, wE = -1, watching = false;
+  function watch(){
+    if (!S.caret || !layerOn || document.activeElement !== ta) { watching = false; return; }
+    if (ta.selectionStart !== wS || ta.selectionEnd !== wE) renderMirror();
+    requestAnimationFrame(watch);
+  }
+  function startWatch(){ if (!watching && S.caret && layerOn && document.activeElement === ta) { watching = true; requestAnimationFrame(watch); } }
+  ta.addEventListener('focus', function(){ caretSoon(); startWatch(); });
+  ta.addEventListener('blur', function(){ caretSoon(); });
+  ['keyup','click','touchend'].forEach(function(ev){ ta.addEventListener(ev, caretSoon); });
+  document.addEventListener('selectionchange', function(){ if (document.activeElement === ta) caretSoon(); });
+  ta.addEventListener('scroll', function(){ mirror.scrollTop = ta.scrollTop; if (S.caret) placeCaret(true); });
+
+  /* =====================================================  автозамена  ===================================================== */
+  var dictCache = null;
+  function dictMap(){
+    if (dictCache) return dictCache;
+    var m = {};
+    S.dict.forEach(function(p){ m[S.keepCase ? p[0].toLowerCase() : p[0]] = p[1]; });
+    return (dictCache = m);
+  }
+  function caseLike(w, rep){
+    if (!S.keepCase || rep !== rep.toLowerCase()) return rep;
+    if (w.length > 1 && w === w.toUpperCase() && w !== w.toLowerCase()) return rep.toUpperCase();
+    if (w.charAt(0) !== w.charAt(0).toLowerCase() && w.slice(1) === w.slice(1).toLowerCase()) return rep.charAt(0).toUpperCase() + rep.slice(1);
+    return rep;
+  }
+  var DELIM = /[\s.,!?;:…)\]»"]/;
+  function autoReplace(type){
+    if (!S.autoRep || !S.dict.length) return;
+    if (type && /^(delete|history)/.test(type)) return;
+    var pos = ta.selectionStart;
+    if (pos == null || pos !== ta.selectionEnd || pos < 2) return;
+    var v = ta.value;
+    if (!DELIM.test(v.charAt(pos - 1))) return;
+    var m = v.slice(Math.max(0, pos - 101), pos - 1).match(/[\p{L}\p{N}][\p{L}\p{N}'’\-]*$/u);
+    if (!m) return;
+    var w = m[0], map = dictMap(), key = S.keepCase ? w.toLowerCase() : w;
+    if (!Object.prototype.hasOwnProperty.call(map, key)) return;
+    var rep = caseLike(w, map[key]), start = pos - 1 - w.length;
+    ta.value = v.slice(0, start) + rep + v.slice(pos - 1);
+    var np = start + rep.length + 1;
+    ta.setSelectionRange(np, np);
+  }
+
+  /* =====================================================  хранение: две копии + резервные  ===================================================== */
+  var TKEY = 'word-counter-time', BKEY = 'word-counter-backups';
+  var dirty = false, saveT = 0, maxT = 0, lastSnap = 0, db = null, backups = [], warned = false, userEdited = false;
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+  function idbPut(k, v){ if (!db) return; try { db.transaction('kv', 'readwrite').objectStore('kv').put(v, k); } catch(e){} }
+
+  function flush(){
+    clearTimeout(saveT); clearTimeout(maxT); saveT = maxT = 0;
+    if (!dirty) return;
+    var v = ta.value, t = Date.now();
+    var ok = lsSet(KEY, v); if (ok) lsSet(TKEY, String(t));
+    idbPut('text', {v:v, t:t});
+    dirty = false;
+    if (!ok && !db && !warned) { warned = true; toast('Память недоступна, текст не сохраняется!', null, null, 6000); }
+  }
+  function scheduleSave(){
+    dirty = true; userEdited = true;
+    clearTimeout(saveT); saveT = setTimeout(flush, 300);
+    if (!maxT) maxT = setTimeout(flush, 1500);
+  }
+  function snapshot(v){
+    if (!v || !v.trim() || (backups[0] && backups[0].v === v)) return;
+    lastSnap = Date.now();
+    backups.unshift({v:v, t:lastSnap}); backups = backups.slice(0, 10);
+    idbPut('backups', backups);
+    var small = backups.slice(0, 5);
+    while (small.length && !lsSet(BKEY, JSON.stringify(small))) small.pop();
+    renderBackups();
+  }
+  function renderBackups(){
+    var box = $('backups'); box.textContent = '';
+    if (!backups.length) { var e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Копий пока нет'; box.appendChild(e); return; }
+    backups.forEach(function(c){
+      var r = document.createElement('div'); r.className = 'drow';
+      var sp = document.createElement('span');
+      sp.textContent = new Date(c.t).toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) + ' · ' + c.v.slice(0, 40).replace(/\s+/g, ' ');
+      var b = document.createElement('button'); b.className = 'rest'; b.textContent = 'Вернуть';
+      b.addEventListener('click', function(){ snapshot(ta.value); setText(c.v); flush(); toast('Копия восстановлена'); });
+      r.appendChild(sp); r.appendChild(b); box.appendChild(r);
+    });
+  }
+  function exportText(){
+    var v = ta.value; if (!v) { toast('Текст пустой'); return; }
+    var name = 'tekst.txt';
+    try {
+      var f = new File([v], name, {type:'text/plain'});
+      if (navigator.canShare && navigator.canShare({files:[f]})) { navigator.share({files:[f]}).catch(function(){}); return; }
+    } catch(e){}
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], {type:'text/plain'})); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function initStore(){
+    try { backups = JSON.parse(lsGet(BKEY) || '[]') || []; } catch(e){ backups = []; }
+    renderBackups();
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); });
+    ta.addEventListener('blur', flush);
+    $('export').addEventListener('click', exportText);
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){}); } catch(e){}
+    try {
+      var req = indexedDB.open('word-counter', 1);
+      req.onupgradeneeded = function(){ req.result.createObjectStore('kv'); };
+      req.onsuccess = function(){
+        db = req.result;
+        var os = db.transaction('kv').objectStore('kv'), a = os.get('text'), b = os.get('backups');
+        b.onsuccess = function(){ if (b.result && b.result.length && (!backups.length || b.result[0].t >= backups[0].t)) { backups = b.result; renderBackups(); } };
+        a.onsuccess = function(){
+          var c = a.result, t = +lsGet(TKEY) || 0, have = lsGet(KEY) !== null;
+          if (c && !userEdited && (!have || c.t > t)) { ta.value = c.v; lastValue = c.v; updateLayer(); renderMirror(); render(); lsSet(KEY, c.v); lsSet(TKEY, String(c.t)); }
+          else if (userEdited) { dirty = true; flush(); }
+        };
+      };
+    } catch(e){}
+  }
+
+  /* на больших текстах эффекты выключаются сами, иначе всё тормозит */
+  var LAYER_MAX = 15000;
+  function updateLayer(){
+    var on = !!(S.fade || S.caret) && ta.value.length <= LAYER_MAX;
+    if (on === layerOn && editor.classList.contains('fade') === (on && !!S.fade) && editor.classList.contains('sc') === (on && !!S.caret)) return;
+    layerOn = on;
+    editor.classList.toggle('layer', on);
+    editor.classList.toggle('fade', on && !!S.fade);
+    editor.classList.toggle('sc', on && !!S.caret);
+    if (!on) { mirror.textContent = ''; fades = []; hideCaret(); }
+  }
+  var renderT = 0;
+  function renderSoon(){
+    if (ta.value.length < 5000) { clearTimeout(renderT); renderT = 0; render(); }
+    else if (!renderT) renderT = setTimeout(function(){ renderT = 0; render(); }, 300);
+  }
+
+  function textChanged(prev, noFade){
+    var v = ta.value;
+    updateLayer();
+    if (layerOn) trackChange(prev, v, noFade);
+    lastValue = v;
+    renderSoon();
+    renderMirror();
+    scheduleSave();
+    if (Date.now() - lastSnap > 180000) snapshot(v);
+    startWatch();
+  }
+  ta.addEventListener('input', function(e){
+    var prev = lastValue;
+    autoReplace(e.inputType);
+    textChanged(prev);
+  });
+  function setText(v){ var prev = lastValue; ta.value = v; textChanged(prev, true); }
+
+  /* =====================================================  уведомление  ===================================================== */
+  var tt, tAction = null;
+  function toast(msg, label, fn, ms){
+    $('tmsg').textContent = msg;
+    var b = $('tact');
+    if (label) { b.textContent = label; b.hidden = false; tAction = fn; toastEl.classList.add('act'); }
+    else { b.hidden = true; tAction = null; toastEl.classList.remove('act'); }
+    toastEl.classList.add('show');
+    clearTimeout(tt);
+    tt = setTimeout(function(){ toastEl.classList.remove('show', 'act'); }, ms || (label ? 5000 : 1600));
+  }
+  $('tact').addEventListener('click', function(){
+    var f = tAction; toastEl.classList.remove('show', 'act'); tAction = null; if (f) f();
+  });
+
+  /* =====================================================  нижняя панель  ===================================================== */
+  function legacyCopy(){
+    var len = ta.value.length;
+    ta.focus(); ta.select(); ta.setSelectionRange(0, 1e9);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){}
+    ta.setSelectionRange(len, len);
+    return ok;
+  }
+  $('del').addEventListener('click', function(){
+    var old = ta.value;
+    if (!old) return;
+    snapshot(old);
+    setText(''); flush();
+    toast('Текст удалён', 'Отменить', function(){ setText(old); });
+  });
+  $('copy').addEventListener('click', function(){
+    var v = ta.value;
+    if (!v) { toast('Нечего копировать'); return; }
+    function done(ok){ toast(ok ? 'Скопировано' : 'Не удалось скопировать'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(function(){ done(true); }, function(){ done(legacyCopy()); });
+    } else { done(legacyCopy()); }
+  });
+  $('paste').addEventListener('click', function(){
+    function insert(s){
+      snapshot(ta.value);
+      var prev = lastValue;
+      var a = ta.selectionStart == null ? ta.value.length : ta.selectionStart;
+      var b = ta.selectionEnd == null ? ta.value.length : ta.selectionEnd;
+      ta.value = ta.value.slice(0, a) + s + ta.value.slice(b);
+      var p = a + s.length; ta.setSelectionRange(p, p);
+      textChanged(prev);
+    }
+    function fallback(){ ta.focus(); toast('Удерживайте поле и выберите «Вставить»', null, null, 2600); }
+    if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(insert, fallback);
+    else fallback();
+  });
+  var kbd = $('kbd');
+  kbd.addEventListener('click', function(){ if (document.activeElement === ta) ta.blur(); else ta.focus(); });
+  ta.addEventListener('focus', function(){ kbd.classList.add('active'); app.classList.add('kb'); });
+  ta.addEventListener('blur',  function(){ kbd.classList.remove('active'); app.classList.remove('kb'); });
+  Array.prototype.forEach.call(document.querySelectorAll('footer button, .hbtn, .chip'), function(b){
+    b.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  });
+
+  /* =====================================================  шторки  ===================================================== */
+  var openEl = null;
+  function openSheet(el, scrollTo){
+    ta.blur();
+    if (openEl && openEl !== el) openEl.classList.remove('on');
+    if (el === sheetSet) syncControls();
+    el.classList.add('on'); scrim.classList.add('on'); openEl = el;
+    el.scrollTop = 0;
+    if (scrollTo) setTimeout(function(){ var t = $(scrollTo); if (t) el.scrollTop = t.offsetTop - 70; }, 30);
+  }
+  function closeSheets(){
+    sheetSet.classList.remove('on'); scrim.classList.remove('on'); openEl = null;
+    if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  }
+  $('gear').addEventListener('click', function(){ openSheet(sheetSet); });
+  $('c-goal').addEventListener('click', function(){ openSheet(sheetSet, 'sec-goal'); });
+  scrim.addEventListener('click', closeSheets);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(b){ b.addEventListener('click', closeSheets); });
+
+  /* =====================================================  элементы настроек  ===================================================== */
+  var SLIDERS = [
+    ['fsText',  'Размер текста',                12, 32, 1,    'px'],
+    ['lh',      'Межстрочный интервал',         1.1, 2, .05,  ''],
+    ['zWords',  'Масштаб «Слова»',              60, 180, 5,   '%'],
+    ['zChars',  'Масштаб «Символы»',            60, 180, 5,   '%'],
+    ['zGoal',   'Масштаб цели',                 70, 250, 5,   '%'],
+    ['fsNum',   'Цифры «Слова» и «Символы»',    18, 60, 1,    'px'],
+    ['fsLab',   'Подписи над цифрами',           9, 18, 1,    'px'],
+    ['pad',     'Боковые отступы',               8, 32, 1,    'px'],
+    ['footH',   'Высота нижней панели',         36, 72, 1,    'px'],
+    ['fsFoot',  'Кнопки нижней панели',         12, 22, 1,    'px'],
+    ['radius',  'Скругление',                    0, 24, 1,    'px']
+  ];
+  var sliderBox = $('sliders');
+  SLIDERS.forEach(function(d){
+    var key = d[0], wrap = document.createElement('div'); wrap.className = 'field';
+    wrap.innerHTML = '<div class="lbl"><span></span><em></em></div><input type="range">';
+    wrap.querySelector('span').textContent = d[1];
+    var inp = wrap.querySelector('input'); inp.min = d[2]; inp.max = d[3]; inp.step = d[4]; inp.setAttribute('data-k', key);
+    inp.addEventListener('input', function(){
+      var p = {}; p[key] = parseFloat(inp.value); change(p);
+    });
+    sliderBox.appendChild(wrap);
+  });
+
+  function fmtVal(d, v){ return (d[0] === 'lh' ? String(v).replace('.', ',') : v) + (d[5] ? ' ' + d[5] : ''); }
+
+  // темы и акценты
+  function buildSwatches(){
+    var tb = $('themes'); tb.textContent = '';
+    Object.keys(THEMES).forEach(function(id){
+      var t = THEMES[id], b = document.createElement('button');
+      b.className = 'swc'; b.setAttribute('data-theme', id); b.setAttribute('aria-label', t.n);
+      b.style.setProperty('--h', t.header); b.style.setProperty('--f', t.field);
+      tb.appendChild(b);
+    });
+    var ab = $('accents'); ab.textContent = '';
+    ACCENTS.forEach(function(c){
+      var b = document.createElement('button');
+      b.className = 'swc acc'; b.setAttribute('data-accent', c); b.style.setProperty('--h', c);
+      ab.appendChild(b);
+    });
+  }
+  buildSwatches();
+  $('themes').addEventListener('click', function(e){
+    var b = e.target.closest('[data-theme]'); if (b) change({theme: b.getAttribute('data-theme')});
+  });
+  $('accents').addEventListener('click', function(e){
+    var b = e.target.closest('[data-accent]'); if (b) change({accent: b.getAttribute('data-accent')});
+  });
+  $('customTheme').addEventListener('input', function(){ change({theme:'custom', custom:this.value}); });
+  $('customAccent').addEventListener('input', function(){ change({accent:this.value}); });
+
+  // переключатели
+  $('fadeOn').addEventListener('change', function(){ change({fade:this.checked}); });
+  $('caretOn').addEventListener('change', function(){ change({caret:this.checked}); });
+  $('repOn').addEventListener('change', function(){ change({autoRep:this.checked}); });
+  $('caseOn').addEventListener('change', function(){ dictCache = null; change({keepCase:this.checked}); });
+  $('fadeMs').addEventListener('input', function(){ change({fadeMs:parseInt(this.value, 10)}); });
+  $('caretMs').addEventListener('input', function(){ change({caretMs:parseInt(this.value, 10)}); });
+
+  // цель
+  $('centerOn').addEventListener('change', function(){ change({center:this.checked}); });
+  $('lowOn').addEventListener('change', function(){ change({barLow:this.checked}); });
+  ['colWords','colChars'].forEach(function(k){
+    $(k).addEventListener('input', function(){ var p = {}; p[k] = this.value; change(p); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-def]'), function(b){
+    b.addEventListener('click', function(){ var p = {}; p[b.getAttribute('data-def')] = ''; change(p); });
+  });
+  $('goalOn').addEventListener('change', function(){
+    change(this.checked ? {goalOn:true, goal:S.goal || 100} : {goalOn:false});
+  });
+  $('goalMetric').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) change({goalMetric:b.getAttribute('data-v')}); });
+  $('goalMode').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) change({goalMode:b.getAttribute('data-v')}); });
+  $('goalPresets').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    $('goalIn').value = ''; var g = +b.getAttribute('data-g'); change({goal:g, goalOn:g > 0});
+  });
+  $('goalIn').addEventListener('input', function(){
+    var d = this.value.replace(/\D/g, '').slice(0, 7);
+    this.value = d;
+    S.goal = d ? parseInt(d, 10) : 0; S.goalOn = S.goal > 0; saveSettings(); render(); syncControls(true);
+  });
+
+  // автозамена: словарь
+  function renderDict(){
+    var box = $('dict'); box.textContent = '';
+    if (!S.dict.length) { var e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Пока пусто. Добавьте первую пару ниже.'; box.appendChild(e); return; }
+    S.dict.forEach(function(p, idx){
+      var r = document.createElement('div'); r.className = 'drow';
+      var s = document.createElement('span'); s.textContent = p[0];
+      var ar = document.createElement('i'); ar.textContent = '→'; s.appendChild(ar);
+      s.appendChild(document.createTextNode(p[1]));
+      var x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Удалить');
+      x.addEventListener('click', function(){ S.dict.splice(idx, 1); dictCache = null; saveSettings(); renderDict(); });
+      r.appendChild(s); r.appendChild(x); box.appendChild(r);
+    });
+  }
+  $('dAdd').addEventListener('click', function(){
+    var from = $('dFrom').value.trim(), to = $('dTo').value;
+    if (!from || !to.trim()) { toast('Заполните оба поля'); return; }
+    if (/\s/.test(from)) { toast('Слово пишется без пробелов'); return; }
+    var lf = from.toLowerCase();
+    S.dict = S.dict.filter(function(p){ return p[0].toLowerCase() !== lf; });
+    S.dict.unshift([from, to.trim()]);
+    dictCache = null; saveSettings(); renderDict();
+    $('dFrom').value = ''; $('dTo').value = ''; $('dFrom').focus();
+  });
+
+  // сброс
+  var resetT, resetArmed = false;
+  $('reset').addEventListener('click', function(){
+    var b = this;
+    if (!resetArmed) {
+      resetArmed = true; b.textContent = 'Нажмите ещё раз, чтобы сбросить';
+      clearTimeout(resetT); resetT = setTimeout(function(){ resetArmed = false; b.textContent = 'Сбросить настройки'; }, 3000);
+      return;
+    }
+    resetArmed = false; clearTimeout(resetT); b.textContent = 'Сбросить настройки';
+    var keepDict = S.dict;
+    S = JSON.parse(JSON.stringify(DEF)); S.dict = keepDict;   // словарь автозамены остаётся
+    dictCache = null; saveSettings(); applySettings(); toast('Настройки сброшены');
+  });
+
+  // синхронизация значений в элементах
+  function syncControls(skipGoalInput){
+    Array.prototype.forEach.call(sliderBox.querySelectorAll('input'), function(inp, i){
+      var d = SLIDERS[i], v = S[d[0]];
+      inp.value = v;
+      inp.parentNode.querySelector('em').textContent = fmtVal(d, v);
+    });
+    $('goalOn').checked = !!(S.goalOn && S.goal > 0);
+    $('warmOn').checked = !!S.warmOn;
+    $('wMin').value = Math.floor(S.warmSec / 60); $('wSec').value = S.warmSec % 60;
+    Array.prototype.forEach.call($('warmPresets').children, function(b){ b.classList.toggle('on', +b.getAttribute('data-s') === S.warmSec); });
+    warmUI();
+    $('centerOn').checked = !!S.center; $('lowOn').checked = !!S.barLow;
+    $('colWords').value = S.colWords || themeColors().text;
+    $('colChars').value = S.colChars || themeColors().text;
+    $('fadeOn').checked = !!S.fade; $('caretOn').checked = !!S.caret;
+    $('repOn').checked = !!S.autoRep; $('caseOn').checked = !!S.keepCase;
+    $('fadeMs').value = S.fadeMs; $('fadeVal').textContent = S.fadeMs + ' мс';
+    $('caretMs').value = S.caretMs; $('caretVal').textContent = S.caretMs + ' мс';
+    $('fadeSub').classList.toggle('off', !S.fade);
+    $('caretSub').classList.toggle('off', !S.caret);
+    $('repSub').classList.toggle('off', !S.autoRep);
+    Array.prototype.forEach.call($('themes').children, function(b){ b.classList.toggle('on', b.getAttribute('data-theme') === S.theme); });
+    Array.prototype.forEach.call($('accents').children, function(b){ b.classList.toggle('on', b.getAttribute('data-accent').toLowerCase() === S.accent.toLowerCase()); });
+    $('customTheme').value = S.theme === 'custom' ? S.custom : themeColors().header;
+    $('customAccent').value = S.accent;
+    Array.prototype.forEach.call($('goalMetric').children, function(b){ b.classList.toggle('on', b.getAttribute('data-v') === S.goalMetric); });
+    Array.prototype.forEach.call($('goalMode').children, function(b){ b.classList.toggle('on', b.getAttribute('data-v') === S.goalMode); });
+    Array.prototype.forEach.call($('goalPresets').children, function(b){ b.classList.toggle('on', +b.getAttribute('data-g') === S.goal); });
+    if (!skipGoalInput) {
+      var gi = $('goalIn');
+      if (document.activeElement !== gi) gi.value = ([0,100,250,500,1000,5000].indexOf(S.goal) >= 0) ? '' : String(S.goal);
+    }
+    renderDict();
+  }
+
+  /* =====================================================  шапка и панель стоят на месте  ===================================================== */
+  function fit(){
+    var vv = window.visualViewport;
+    app.style.height = (vv ? vv.height : window.innerHeight) + 'px';
+    app.style.transform = 'translateY(' + (vv ? vv.offsetTop : 0) + 'px)';
+    if (window.scrollY) window.scrollTo(0, 0);
+  }
+  if (window.visualViewport) {
+    visualViewport.addEventListener('resize', fit);
+    visualViewport.addEventListener('scroll', fit);
+  }
+  window.addEventListener('scroll', fit);
+  window.addEventListener('resize', function(){ fit(); caretSoon(); });
+  $('head').addEventListener('touchmove', function(e){ if (!e.target.closest('.chips')) e.preventDefault(); }, { passive: false });
+  fit();
+
+  /* щипок и двойной тап не меняют масштаб */
+  ['gesturestart','gesturechange','gestureend','dblclick'].forEach(function(ev){
+    document.addEventListener(ev, function(e){ if (ev === 'dblclick' && e.target === ta) return; e.preventDefault(); }, {passive:false});
+  });
+  document.addEventListener('touchmove', function(e){ if (e.touches.length > 1) e.preventDefault(); }, {passive:false});
+
+  /* своя иконка: если рядом лежит icon.jpg или icon.png, берём её */
+  ['icon.png','icon.jpeg','icon.jpg'].forEach(function(src){
+    var im = new Image();
+    im.onload = function(){
+      Array.prototype.forEach.call(document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]'), function(l){ l.href = src; });
+    };
+    im.src = src;
+  });
+
+  /* =====================================================  разминка  ===================================================== */
+  var RKEY = 'word-counter-warm', run = null, tick = 0;
+  function mmss(x){ var m = Math.floor(x / 60), c = x % 60; return m + ':' + (c < 10 ? '0' : '') + c; }
+  function wordCount(){ return (ta.value.match(WORD_RE) || []).length; }
+  function warmUI(){
+    $('warm').hidden = !S.warmOn && !run;
+    $('warmTime').textContent = mmss(run ? Math.max(0, Math.ceil((run.end - Date.now()) / 1000)) : S.warmSec);
+    $('warmAct').textContent = run ? 'Стоп' : 'Старт';
+  }
+  function startWarm(){
+    run = {end: Date.now() + S.warmSec * 1000, dur: S.warmSec, w: wordCount(), c: Array.from(ta.value).length};
+    lsSet(RKEY, JSON.stringify(run));
+    clearInterval(tick); tick = setInterval(stepWarm, 250);
+    warmUI(); ta.focus();
+  }
+  function stepWarm(){ if (!run) return; if (Date.now() >= run.end) finishWarm(true); else warmUI(); }
+  function finishWarm(timeUp){
+    if (!run) return;
+    var sec = timeUp ? run.dur : Math.max(1, Math.round(run.dur - (run.end - Date.now()) / 1000));
+    var w = Math.max(0, wordCount() - run.w), c = Math.max(0, Array.from(ta.value).length - run.c);
+    run = null; clearInterval(tick); lsSet(RKEY, '');
+    flush(); snapshot(ta.value); ta.blur(); warmUI();
+    $('rTitle').textContent = timeUp ? 'Время вышло' : 'Разминка остановлена';
+    $('rWords').textContent = w;
+    $('rMore').textContent = 'за ' + mmss(sec) + ' · ' + c + ' символов · ' + Math.round(w / sec * 60) + ' сл/мин';
+    $('result').hidden = false;
+  }
+  function setWarmSec(x){ change({warmSec: Math.max(5, Math.min(x, 10800))}); }
+  $('warmBtn').addEventListener('mousedown', function(e){ e.preventDefault(); });
+  $('warmBtn').addEventListener('click', function(){ if (run) finishWarm(false); else startWarm(); });
+  $('rOk').addEventListener('click', function(){ $('result').hidden = true; });
+  $('warmOn').addEventListener('change', function(){
+    if (!this.checked && run) { run = null; clearInterval(tick); lsSet(RKEY, ''); }
+    change({warmOn:this.checked});
+  });
+  $('warmPresets').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (b) change({warmOn:true, warmSec:+b.getAttribute('data-s')});
+  });
+  ['wMin','wSec'].forEach(function(id){
+    $(id).addEventListener('input', function(){ this.value = this.value.replace(/\D/g, '').slice(0, 3); });
+    $(id).addEventListener('change', function(){
+      setWarmSec((parseInt($('wMin').value, 10) || 0) * 60 + (parseInt($('wSec').value, 10) || 0));
+    });
+  });
+  function resumeWarm(){
+    try { run = JSON.parse(lsGet(RKEY) || 'null'); } catch(e){ run = null; }
+    if (run) { tick = setInterval(stepWarm, 250); stepWarm(); }
+    warmUI();
+  }
+
+  /* =====================================================  анализ текста  ===================================================== */
+  (function(){
+    var out = $('anaOut'), src = $('anaText');
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+    function head(t){ out.appendChild(el('h3', '', t)); }
+    function card(title, small){ var c = el('div', 'res'); if (small) c.appendChild(el('small', '', small)); if (title) c.appendChild(el('div', '', title)); out.appendChild(c); return c; }
+    var AKEY = 'word-counter-analysis', runT = 0;
+    function run(){
+      clearTimeout(runT); out.textContent = '';
+      lsSet(AKEY, src.value);
+      if (!src.value.trim()) return;
+      var lines = src.value.split(/\r\n|\r|\n/);
+      dups(); syms(lines);
+    }
+    function runSoon(){ clearTimeout(runT); runT = setTimeout(run, 350); }
+
+    $('tabs').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      Array.prototype.forEach.call(this.children, function(x){ x.classList.toggle('on', x === b); });
+      ['setBody','anaBody'].forEach(function(id){ $(id).hidden = id !== b.getAttribute('data-tab'); });
+      sheetSet.scrollTop = 0;
+    });
+
+    $('anaFile').addEventListener('change', function(){
+      var f = this.files && this.files[0], input = this; if (!f) return;
+      if (f.size > 4000000) { toast('Файл слишком большой (больше 4 МБ)'); input.value = ''; return; }
+      var r = new FileReader();
+      r.onload = function(){
+        var t;
+        try { t = new TextDecoder('utf-8', {fatal:true}).decode(r.result); }
+        catch(e){
+          var u = new Uint8Array(r.result);
+          var enc = (u[0] === 255 && u[1] === 254) ? 'utf-16le' : (u[0] === 254 && u[1] === 255) ? 'utf-16be' : 'windows-1251';
+          t = new TextDecoder(enc).decode(u);
+        }
+        src.value = t.replace(/^\ufeff/, ''); run(); input.value = '';
+        toast('Файл загружен: ' + f.name);
+      };
+      r.onerror = function(){ toast('Не удалось прочитать файл'); input.value = ''; };
+      r.readAsArrayBuffer(f);
+    });
+    $('anaFromMain').addEventListener('click', function(){ src.value = ta.value; run(); });
+    $('anaPaste').addEventListener('click', function(){
+      function fallback(){ src.focus(); toast('Удерживайте поле и выберите «Вставить»', null, null, 2600); }
+      if (navigator.clipboard && navigator.clipboard.readText)
+        navigator.clipboard.readText().then(function(t){ if (!t) return fallback(); src.value = t; run(); }, fallback);
+      else fallback();
+    });
+    src.addEventListener('input', runSoon);
+    $('anaSkip').addEventListener('input', runSoon);
+    $('anaClear').addEventListener('click', function(){ src.value = ''; run(); });
+    $('anaMin').addEventListener('input', function(){ this.value = this.value.replace(/\D/g, '').slice(0, 4); runSoon(); });
+
+    // ищем повторяющиеся куски в любом месте текста, даже если всё написано одной строкой
+    function dups(){
+      var text = src.value, min = Math.max(2, Math.min(parseInt($('anaMin').value, 10) || 5, 100));
+      var words = [], re = new RegExp(WORD_RE.source, 'gu'), m;
+      while ((m = re.exec(text))) words.push({w: m[0].toLowerCase().replace(/ё/g, 'е'), a: m.index, b: m.index + m[0].length});
+      var n = words.length, seen = new Map(), found = new Map();
+      function gram(i){ var r = words[i].w; for (var k = 1; k < min; k++) r += ' ' + words[i + k].w; return r; }
+      var added = 0;
+      function remember(upto){ for (; added <= upto && added + min <= n; added++) { var g = gram(added), l = seen.get(g); if (!l) seen.set(g, l = []); if (l.length < 30) l.push(added); } }
+      var i = 0;
+      while (i + min <= n) {
+        remember(i - min);                       // только куски, которые не пересекаются с текущим
+        var cand = seen.get(gram(i)), best = 0, at = -1;
+        if (cand) cand.forEach(function(j){
+          var L = 0;
+          while (i + L < n && j + L < i && words[i + L].w === words[j + L].w) L++;
+          if (L > best) { best = L; at = j; }
+        });
+        if (best >= min) {
+          var key = words.slice(i, i + best).map(function(x){ return x.w; }).join(' ');
+          var g = found.get(key);
+          if (!g) found.set(key, g = {from: at, len: best, at: new Set([at])});
+          g.at.add(i);
+          i += best;
+        } else i++;
+      }
+      var list = Array.from(found.values()).sort(function(a, b){ return b.len - a.len || b.at.size - a.at.size; });
+      head(list.length ? 'Повторяющиеся строчки: ' + list.length : 'Повторов от ' + min + ' слов нет');
+      var nl = [], p = -1; while ((p = text.indexOf('\n', p + 1)) >= 0) nl.push(p);
+      function lineOf(pos){ var lo = 0, hi = nl.length; while (lo < hi) { var md = (lo + hi) >> 1; if (nl[md] < pos) lo = md + 1; else hi = md; } return lo + 1; }
+      list.slice(0, 100).forEach(function(g){
+        var places = Array.from(g.at).slice(0, 20).map(function(w){ return nl.length ? 'строка ' + lineOf(words[w].a) : 'слово ' + (w + 1); });
+        var piece = text.slice(words[g.from].a, words[g.from + g.len - 1].b);
+        card(piece.length > 600 ? piece.slice(0, 600) + '…' : piece, '×' + g.at.size + ' · слов: ' + g.len + ' · ' + places.join(', '));
+      });
+      if (list.length > 100) card('Показаны первые 100.');
+    }
+
+    var OK = /^[А-Яа-яЁё0-9 \n\r\t.,!?:;\-‐–—()«»"'…“”„’‘]$/;
+    var NAMES = {'\u00a0':'неразрывный пробел', '\u200b':'невидимый пробел', '\u200c':'невидимый разделитель', '\u200d':'невидимый соединитель', '\ufeff':'невидимая метка', '\u00ad':'мягкий перенос'};
+    function syms(lines){
+      var skip = new Set(Array.from($('anaSkip').value));
+      var counts = new Map(), hits = [], total = 0;
+      function bad(ch){ return !OK.test(ch) && !skip.has(ch); }
+      lines.forEach(function(line, i){
+        var chars = Array.from(line), found = [];
+        chars.forEach(function(ch, k){ if (bad(ch)) { total++; counts.set(ch, (counts.get(ch) || 0) + 1); found.push(k); } });
+        if (found.length && hits.length < 100) hits.push({n: i + 1, chars: chars, found: found});
+      });
+      head(total ? 'Найдено символов: ' + total : 'Лишних символов нет');
+      if (!total) return;
+      function name(ch){
+        if (NAMES[ch]) return NAMES[ch];
+        var code = 'U+' + ('000' + ch.codePointAt(0).toString(16).toUpperCase()).slice(-4);
+        return (/[A-Za-z]/.test(ch) ? ch + ' (англ.)' : ch + ' (' + code + ')');
+      }
+      card(Array.from(counts).sort(function(a, b){ return b[1] - a[1]; }).map(function(x){ return name(x[0]) + ' ×' + x[1]; }).join(',  '), 'Какие именно');
+      hits.forEach(function(h){
+        var c = card('', 'Строка ' + h.n), d = el('div'), set = new Set(h.found);
+        var from = Math.max(0, h.found[0] - 30), to = Math.min(h.chars.length, from + 160), buf = '';
+        if (from) buf = '…';
+        for (var k = from; k < to; k++) {
+          if (set.has(k)) {
+            d.appendChild(document.createTextNode(buf)); buf = '';
+            d.appendChild(el('mark', '', NAMES[h.chars[k]] ? '␣' : h.chars[k]));
+          } else buf += h.chars[k];
+        }
+        d.appendChild(document.createTextNode(buf + (to < h.chars.length ? '…' : '')));
+        c.appendChild(d);
+      });
+      if (hits.length === 100) card('Показаны первые 100 строк с находками.');
+    }
+
+    src.value = lsGet(AKEY) || ''; run();
+  })();
+
+  /* ---------- старт ---------- */
+  var saved = lsGet(KEY); if (saved) ta.value = saved;
+  lastValue = ta.value;
+  applySettings();
+  initStore();
+  resumeWarm();
+  snapshot(ta.value);
+})();
+</script>
+</body>
+</html>
