@@ -1,0 +1,24 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          APP=Payload/WordCounter.app
+          mkdir -p "$APP"
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          xcrun --sdk iphoneos swiftc -parse-as-library -target arm64-apple-ios14.0 -sdk "$SDK" App.swift -o "$APP/WordCounter"
+          cp Info.plist index.html "$APP/"
+          if [ -f icon.jpg ]; then
+            sips -s format png -z 120 120 icon.jpg --out "$APP/AppIcon60x60@2x.png"
+            sips -s format png -z 180 180 icon.jpg --out "$APP/AppIcon60x60@3x.png"
+          fi
+          zip -qr WordCounter.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WordCounter
+          path: WordCounter.ipa
